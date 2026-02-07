@@ -25,5 +25,9 @@ public class RegisterRequest {
         return password;
     }
 
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
 
 }

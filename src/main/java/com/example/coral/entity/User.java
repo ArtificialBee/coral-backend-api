@@ -12,33 +12,36 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String first_name;
-    private String last_name;
+    private String firstName;
+    private String lastName;
     private String email;
     private String password;
 
     private LocalDate created_at;
 
+    @Enumerated(EnumType.STRING)
+    private UserRole role = UserRole.USER;
+
     public User(){}
 
-    public User(String first_name, String last_name, String email, String password, LocalDate created_at) {
-        this.first_name = first_name;
-        this.last_name = last_name;
+    public User(String first_name, String lastName, String email, LocalDate created_at, UserRole role) {
+        this.firstName = first_name;
+        this.lastName = lastName;
         this.email = email;
-        this.password = password;
         this.created_at = created_at;
+        this.role = role;
     }
 
     public Long getId() {
         return id;
     }
 
-    public String getFirst_name() {
-        return first_name;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public String getLast_name() {
-        return last_name;
+    public String getLastName() {
+        return lastName;
     }
 
     public String getEmail() {
@@ -52,4 +55,14 @@ public class User {
         return password;
     }
 
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public UserRole getRole() {
+        return role;
+    }
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
 }

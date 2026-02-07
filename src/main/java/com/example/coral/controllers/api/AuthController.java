@@ -1,5 +1,7 @@
 package com.example.coral.controllers.api;
 
+import com.example.coral.command.CreateUserCommand;
+import com.example.coral.command.LoginUserCommand;
 import com.example.coral.dto.*;
 import com.example.coral.entity.User;
 import com.example.coral.service.AuthService;
@@ -22,24 +24,40 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest) {
-        if("edvinsacic@outlook.com".equals(loginRequest.getEmail()) && "edvin123".equals(loginRequest.getPassword())){
-            return ResponseEntity.ok().body(new LoginResponse("Login successful", "21563257458965474586"));
-        }
-        else {
-            return ResponseEntity.status(401).body(new LoginResponse("Invalid email or password", null));
-        }
+        //Additional login logic
+
+        //Mapping login request to the login command for service
+        LoginUserCommand loginUserCommand = new LoginUserCommand(
+                loginRequest.getEmail(),
+                loginRequest.getPassword()
+        );
+
+        LoginResponse loginResponse = authService.login(loginUserCommand);
+
+        return ResponseEntity.ok().body(loginResponse);
+
     }
 
     @PostMapping("/register")
     public ResponseEntity<RegisterResponse> register(@RequestBody RegisterRequest registerRequest){
-        User savedUser = authService.register(registerRequest);
-        UserResponse userResponse = new UserResponse(
-                savedUser.getId(),
-                savedUser.getFirst_name(),
-                savedUser.getLast_name(),
-                savedUser.getEmail(),
-                savedUser.getCreated_at()
+        //Check are the passwords match
+        if(!registerRequest.getPassword().equals(registerRequest.getConfirmPassword())){
+            return ResponseEntity.status(401).body(new RegisterResponse("Passwords do not match", null));
+        }
+
+        //Create a data for new user
+        CreateUserCommand createUserCommand = new CreateUserCommand(
+                registerRequest.getFirstName(),
+                registerRequest.getLastName(),
+                registerRequest.getEmail(),
+                registerRequest.getPassword()
         );
-        return ResponseEntity.ok().body(new RegisterResponse("User sucessfully added", userResponse));
+
+        //Send data to the authService
+        UserResponse savedUser = authService.register(createUserCommand);
+
+
+        //Response to API
+        return ResponseEntity.ok().body(new RegisterResponse("User sucessfully added", savedUser));
     }
 }

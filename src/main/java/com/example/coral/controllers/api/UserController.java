@@ -12,8 +12,5 @@ import java.time.LocalDate;
 @RestController
 public class UserController {
 
-    @GetMapping("/user/{id}")
-    public ResponseEntity<UserResponse> getUser(@PathVariable Long id) {
-        return ResponseEntity.ok().body(new UserResponse(id, "Edvin", "Sacic", "edvinsacic@outlook.com", LocalDate.of(2023, 10, 22)));
-    }
+
 }

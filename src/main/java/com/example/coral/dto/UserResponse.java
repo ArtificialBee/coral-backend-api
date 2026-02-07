@@ -1,6 +1,7 @@
 package com.example.coral.dto;
 
-import java.sql.Date;
+import com.example.coral.entity.User;
+
 import java.time.LocalDate;
 
 public class UserResponse {
@@ -10,12 +11,12 @@ public class UserResponse {
     private String email;
     private LocalDate account_created;
 
-    public UserResponse(Long id, String first_name, String last_name, String email, LocalDate account_created) {
-        this.id = id;
-        this.first_name = first_name;
-        this.last_name = last_name;
-        this.email = email;
-        this.account_created = account_created;
+    public UserResponse(User user) {
+        this.id = user.getId();
+        this.first_name = user.getFirstName();
+        this.last_name = user.getLastName();
+        this.email = user.getEmail();
+        this.account_created = user.getCreated_at();
     }
 
     public Long getId() {
